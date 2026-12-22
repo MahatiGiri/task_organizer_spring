@@ -3,7 +3,7 @@
 A simple and user-friendly Task Organizer web application built using Java and Spring Boot. It helps users organize daily tasks, manage priorities, and track task completion.
 
 ## Dashboard Screenshot
-![Task Organizer Dashboard](screenshots\task_organizer.png)
+![Task Organizer Dashboard](screenshots/task_organizer.png)
 
 ## Features
 
