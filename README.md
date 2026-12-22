@@ -21,7 +21,6 @@ A simple and user-friendly Task Organizer web application built using Java and S
 - Java
 - Spring Boot
 - Spring Data JPA
-- Hibernate
 - Thymeleaf
 - HTML & CSS
 - Microsoft SQL Server
