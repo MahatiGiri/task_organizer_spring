@@ -1,30 +1,468 @@
+
 <!DOCTYPE html>
-<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>task organizer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Organizer</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: linear-gradient(135deg, #fff0f7, #f5edff);
+            color: #292044;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        /* Header */
+
+        .header {
+            background: #292052;
+            color: white;
+            padding: 35px;
+            border-radius: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 45px;
+            box-shadow: 0 8px 20px #d9c9e9;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+        }
+
+        .header h1 span {
+            color: #ff8fbd;
+        }
+
+        .header p {
+            color: #e5dafa;
+            margin-top: 8px;
+            font-size: 16px;
+        }
+
+        .header-note {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 20px;
+            color: #ffd2e5;
+            text-align: right;
+        }
+
+        .header-note span {
+            color: #ffca73;
+        }
+
+        /* Sections */
+
+        .section {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 24px;
+            margin-bottom: 35px;
+            border: 1px solid #e8d9f3;
+            box-shadow: 0 7px 18px #e5d3ee;
+        }
+
+        .section-title {
+            display: inline-block;
+            background: #fbd6e8;
+            padding: 13px 25px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #35245e;
+        }
+
+        /* Form */
+
+        .form-content {
+            max-width: 850px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #d8c9ed;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 15px;
+            color: #38275f;
+            background: #fdfaff;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #9972ce;
+            box-shadow: 0 0 5px #e3d1f5;
+        }
+
+        .form-group input::placeholder {
+            color: #9687ae;
+        }
+
+        .error {
+            color: #e64c86;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .add-btn {
+            background: #f34f91;
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 30px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .add-btn:hover {
+            background: #d93679;
+        }
+
+        /* Table */
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 900px;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #493477;
+            color: white;
+            padding: 15px 12px;
+            text-align: left;
+            font-size: 14px;
+            white-space: nowrap;
+        }
+
+        th:first-child {
+            border-radius: 10px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 10px 0 0;
+        }
+
+        td {
+            padding: 15px 12px;
+            border: 1px solid #e8def1;
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: #fff7fc;
+        }
+
+        /* Priority */
+
+        .priority {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .LOW {
+            background: #d9f5df;
+            color: #26733a;
+        }
+
+        .MEDIUM {
+            background: #fff0c9;
+            color: #966000;
+        }
+
+        .HIGH {
+            background: #ffdce9;
+            color: #c52d68;
+        }
+
+        /* Status */
+
+        .status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .PENDING {
+            background: #d9f5df;
+            color: #26733a;
+        }
+
+        .IN_PROGRESS {
+            background: #dcecff;
+            color: #285d9b;
+        }
+
+        .COMPLETED {
+            background: #ebddff;
+            color: #6636a0;
+        }
+
+        /* Buttons */
+
+        .action-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .update-btn {
+            background: #e9ddff;
+            color: #59378c;
+        }
+
+        .delete-btn {
+            background: #ffe0eb;
+            color: #d23e70;
+        }
+
+        .action-btn:hover {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+
+        .footer {
+            background: #e9ddff;
+            padding: 25px;
+            border-radius: 50px 50px 0 0;
+            text-align: center;
+            color: #493477;
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+        }
+
+        /* Responsive */
+
+        @media (max-width: 650px) {
+            body {
+                padding: 15px;
+            }
+
+            .header {
+                padding: 25px 20px;
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .header h1 {
+                font-size: 30px;
+            }
+
+            .header-note {
+                text-align: center;
+                font-size: 17px;
+            }
+
+            .section {
+                padding: 20px 15px;
+            }
+
+            .section-title h2 {
+                font-size: 21px;
+            }
+        }
+
+    </style>
 </head>
+
 <body>
+
 <div class="container">
-    <div><h1>Task Organizer</h1></div>
-    <div>
-        <form >
-            <input type="text" th:field="" placeholder=""><br>
 
-            <input type="submit" value="Add task">
-        </form>
-    </div>
-    <div>
-        <h2>Task List</h2>
-        <table>
-            <tr><th>Task Title</th><th>Priority</th><th>Status</th><th>update</th><th>delete</th></tr>
-            <tr>
+    <!-- Header -->
 
-            </tr>
-            <tr><a><button>update</button></a></tr>
-            <tr><a><button>delete</button></a></tr>
-        </table>
+    <div class="header">
+
+        <div>
+            <h1>Task <span>Organizer</span> </h1>
+            <p>Plan &nbsp; • &nbsp; Organize &nbsp; • &nbsp; Achieve</p>
+        </div>
+
+        <div class="header-note">
+            Small Steps... Big Progress!
+        </div>
+
     </div>
+
+
+    <!-- Add Task Form -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>＋ Add Task</h2>
+        </div>
+
+        <div class="form-content">
+
+            <form th:action="@{/tasksubmit}" th:method="post" th:object="${task}">
+
+                <div class="form-group">
+                    <input type="text" th:field="*{title}" placeholder="Enter task to complete" required>
+
+                    <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" th:field="*{dueDate}" required>
+
+                    <div class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div>
+                </div>
+
+
+                <div class="form-group">
+                    <select th:field="*{priority}" required>
+                        <option value="">Select Priority</option>
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                    </select>
+
+                    <div class="error"
+                         th:if="${#fields.hasErrors('priority')}"
+                         th:errors="*{priority}">
+                    </div>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    ＋ Add Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- Task List -->
+
+    <div class="section">
+
+        <div class="section-title">
+            <h2>☷ Task List</h2>
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <tr>
+                    <th>Sr No</th>
+                    <th>Task Title</th>
+                    <th>Priority</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Created At</th>
+                    <th>Updated At</th>
+                    <th>Update</th>
+                    <th>Delete</th>
+                </tr>
+
+
+                <tr th:each="task,status : ${taskList}">
+
+                    <td th:text="${status.index+1}"></td>
+
+                    <td th:text="${task.title}"></td>
+
+                    <td>
+                        <span class="priority"
+                              th:classappend="${task.priority}"
+                              th:text="${task.priority}">
+                        </span>
+                    </td>
+
+                    <td th:text="${task.dueDate}"></td>
+
+                    <td>
+                        <span class="status"
+                              th:classappend="${task.status}"
+                              th:text="${task.status}">
+                        </span>
+                    </td>
+
+                    <td th:text="${task.createdAt}"></td>
+
+                    <td th:text="${task.updatedAt}"></td>
+
+                    <td>
+                        <a class="action-btn update-btn"
+                           th:href="@{'/updatetask/'+${task.id}}">
+                            ✎ Update
+                        </a>
+                    </td>
+
+                    <td>
+                        <a class="action-btn delete-btn"
+                           th:href="@{'/deletetask/'+${task.id}}">
+                            Delete
+                        </a>
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <!-- Footer -->
+
+    <div class="footer">
+        <small>&copyMahatiGiri</small>   You've got this!
+    </div>
+
 </div>
+
 </body>
 </html>

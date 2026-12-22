@@ -1,9 +1,12 @@
 package com.example.task_organizer.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.FutureOrPresent;
+import jakarta.validation.constraints.NotEmpty;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+
 
 @Entity
 public class Task {
@@ -11,27 +14,37 @@ public class Task {
     @GeneratedValue(strategy = GenerationType.SEQUENCE)
     @SequenceGenerator(initialValue = 1,allocationSize = 1)
     private int id;
+    @NotEmpty(message = "Task cannot be empty")
     private String title;
+    @FutureOrPresent
     private LocalDate dueDate;
     @Enumerated(EnumType.STRING)
     private Priority priority;
     @Enumerated(EnumType.STRING)
-    private TodoStatus status;
+    private TodoStatus status= TodoStatus.PENDING;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
 
     public Task() {
     }
 
-    public Task(String title, LocalDate dueDate, Priority priority, TodoStatus status, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Task(String title, LocalDate dueDate, Priority priority) {
         this.title = title;
         this.dueDate = dueDate;
         this.priority = priority;
-        this.status = status;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
+        this.status = TodoStatus.PENDING;
+        this.createdAt = LocalDateTime.now();
+        this.updatedAt = LocalDateTime.now();
     }
-
+    @PreUpdate
+    public void onUpdate(){
+        this.updatedAt=LocalDateTime.now();
+    }
+    @PrePersist
+    public void onCreate(){
+        this.createdAt=LocalDateTime.now();
+        this.updatedAt=LocalDateTime.now();
+    }
     @Override
     public String toString() {
         return "task{" +
