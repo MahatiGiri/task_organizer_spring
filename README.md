@@ -46,5 +46,4 @@ A simple and user-friendly Task Organizer web application built using Java and S
   MahatiGiri
 
 ## Purpose
-
 This project was developed to practice Spring Boot, CRUD operations, database integration, and MVC architecture.
