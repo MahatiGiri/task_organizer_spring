@@ -339,9 +339,10 @@
         <div class="section-title">
             <h2>＋ Add Task</h2>
         </div>
-        <div th:if="${msg}">
-            <h3 th:text="${msg}"></h3>
+        <div th:if="${add_msg}">
+            <h3 th:text="${add_msg}"></h3>
         </div>
+
         <div class="form-content">
 
             <form th:action="@{/tasksubmit}" th:method="post" th:object="${task}">
@@ -392,8 +393,12 @@
             <h2>☷ Task List</h2>
         </div>
 
-        <div th:if="${msg}">
-            <h3 th:text="${msg}"></h3>
+        <div th:if="${update_msg}">
+            <h3 th:text="${update_msg}"></h3>
+        </div>
+
+        <div th:if="${delete_msg}">
+            <h3 th:text="${delete_msg}"></h3>
         </div>
 
         <div class="table-wrapper">

@@ -28,6 +28,7 @@ public class TaskService {
         updatetask.setDueDate(task.getDueDate());
         updatetask.setPriority(task.getPriority());
         updatetask.setTitle(task.getTitle());
+        updatetask.setStatus(task.getStatus());
 
         taskRepository.save(updatetask);
     }

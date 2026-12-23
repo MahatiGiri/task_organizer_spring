@@ -40,7 +40,7 @@ public class MyController {
             return "index";
         else{
             taskService.addTask(task);
-            redirectAttributes.addFlashAttribute("msg","Task added successfully");
+            redirectAttributes.addFlashAttribute("add_msg","Task added successfully");
         }
         return "redirect:/index";
     }
@@ -48,7 +48,7 @@ public class MyController {
     public String deletetask(@PathVariable String id, RedirectAttributes redirectAttributes){
         int Id=Integer.parseInt(id);
         taskService.deleteTask(Id);
-        redirectAttributes.addFlashAttribute("msg","Task deleted successfully");
+        redirectAttributes.addFlashAttribute("delete_msg","Task deleted successfully");
         return "redirect:/index";
     }
     @RequestMapping("/updatetask/{id}")
@@ -58,10 +58,14 @@ public class MyController {
         return "updatetask";
     }
     @RequestMapping("/updatetasksubmit")
-    public String updatetasksubmit(@ModelAttribute("updatetask") Task task,
+    public String updatetasksubmit(@Valid @ModelAttribute("updatetask") Task task,BindingResult result,
                                    RedirectAttributes redirectAttributes){
-        taskService.updateTask(task,task.getId());
-        redirectAttributes.addFlashAttribute("msg","Task updated successfully");
+        if(result.hasErrors())
+            return "index";
+        else {
+            taskService.updateTask(task, task.getId());
+            redirectAttributes.addFlashAttribute("update_msg", "Task updated successfully");
+        }
         return "redirect:/index";
     }
 }
