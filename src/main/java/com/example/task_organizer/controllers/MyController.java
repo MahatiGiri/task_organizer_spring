@@ -45,16 +45,22 @@ public class MyController {
         return "redirect:/index";
     }
     @RequestMapping("/deletetask/{id}")
-    public String deletetask(@PathVariable String id, RedirectAttributes redirectAttributes,Model model){
+    public String deletetask(@PathVariable String id, RedirectAttributes redirectAttributes){
         int Id=Integer.parseInt(id);
         taskService.deleteTask(Id);
         redirectAttributes.addFlashAttribute("msg","Task deleted successfully");
         return "redirect:/index";
     }
     @RequestMapping("/updatetask/{id}")
-    public String updatetask(@PathVariable String id, RedirectAttributes redirectAttributes,Model model){
-        int Id=Integer.parseInt(id);
-
+    public String updatetask(@PathVariable String id,Model model){
+        Task task=taskService.findTaskById(Integer.parseInt(id));
+        model.addAttribute("updatetask",task);
+        return "updatetask";
+    }
+    @RequestMapping("/updatetasksubmit")
+    public String updatetasksubmit(@ModelAttribute("updatetask") Task task,
+                                   RedirectAttributes redirectAttributes){
+        taskService.updateTask(task,task.getId());
         redirectAttributes.addFlashAttribute("msg","Task updated successfully");
         return "redirect:/index";
     }

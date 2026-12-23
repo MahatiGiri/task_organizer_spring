@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+<head>
+    <meta charset="UTF-8">
+    <title>Task Organizer- Update</title>
+</head>
+<body>
+<div class="container">
+    <div class="section">
+
+        <div class="section-title">
+            <h2>Update Task</h2>
+        </div>
+
+        <div class="form-content">
+
+            <form th:action="@{/updatetasksubmit}" th:method="post" th:object="${updatetask}">
+                <div class="form-group">
+                    <input type="number" th:field="*{id}" readonly>
+                </div>
+
+                <div class="form-group">
+                    <input type="text" th:field="*{title}" placeholder="Enter task to complete" required>
+
+                    <div class="error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                </div>
+
+                <div class="form-group">
+                    <select th:field="*{priority}" required>
+                        <option value="">Select Priority</option>
+                        <option value="LOW">LOW</option>
+                        <option value="MEDIUM">MEDIUM</option>
+                        <option value="HIGH">HIGH</option>
+                    </select>
+
+                    <div class="error" th:if="${#fields.hasErrors('priority')}" th:errors="*{priority}"></div>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" th:field="*{dueDate}" required>
+
+                    <div class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div>
+                </div>
+
+                <div class="form-group">
+                    <select th:field="*{status}" required>
+                        <option value="">Select status</option>
+                        <option value="'PENDING'">PENDING</option>
+                        <option value="'IN_PROGRESS'">IN_PROGRESS</option>
+                        <option value="'COMPLETED'">COMPLETED</option>
+                    </select>
+
+                    <div class="error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></div>
+                </div>
+
+                <div class="form-group">
+                    <input type="date" th:field="*{createdAt}" readonly>
+                </div>
+
+                <button type="submit" class="add-btn">
+                    Update Task
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

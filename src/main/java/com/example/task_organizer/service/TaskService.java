@@ -23,4 +23,12 @@ public class TaskService {
     public void deleteTask(int id){
         taskRepository.delete(findTaskById(id));
     }
+    public void updateTask(Task task,int id){
+        Task updatetask=findTaskById(id);
+        updatetask.setDueDate(task.getDueDate());
+        updatetask.setPriority(task.getPriority());
+        updatetask.setTitle(task.getTitle());
+
+        taskRepository.save(updatetask);
+    }
 }
