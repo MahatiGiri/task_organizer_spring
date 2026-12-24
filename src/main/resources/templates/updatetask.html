@@ -220,7 +220,7 @@
 
                 <div class="form-group">
                     <label>Due Date</label>
-                    <input type="date" th:field="*{dueDate}" th:value="*{dueDate}" required>
+                    <input type="date" th:field="*{dueDate}" required>
 
                     <div class="error" th:if="${#fields.hasErrors('dueDate')}" th:errors="*{dueDate}"></div>
                 </div>
@@ -239,7 +239,7 @@
 
                 <div class="form-group">
                     <label>Created At</label>
-                    <input type="datetime" th:field="*{createdAt}" th:value="*{createdAt}" readonly>
+                    <input type="datetime" th:field="*{createdAt}" readonly>
                 </div>
 
                 <button type="submit" class="add-btn">Update Task</button>

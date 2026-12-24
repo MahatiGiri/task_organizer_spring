@@ -60,8 +60,9 @@ public class MyController {
     @RequestMapping("/updatetasksubmit")
     public String updatetasksubmit(@Valid @ModelAttribute("updatetask") Task task,BindingResult result,
                                    RedirectAttributes redirectAttributes){
-        if(result.hasErrors())
-            return "index";
+        if(result.hasErrors()) {
+            return "updatetask";
+        }
         else {
             taskService.updateTask(task, task.getId());
             redirectAttributes.addFlashAttribute("update_msg", "Task updated successfully");

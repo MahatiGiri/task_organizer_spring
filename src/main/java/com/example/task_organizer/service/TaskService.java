@@ -25,7 +25,9 @@ public class TaskService {
     }
     public void updateTask(Task task,int id){
         Task updatetask=findTaskById(id);
-        updatetask.setDueDate(task.getDueDate());
+        if (task.getDueDate() != null) {
+            updatetask.setDueDate(task.getDueDate());
+        }
         updatetask.setPriority(task.getPriority());
         updatetask.setTitle(task.getTitle());
         updatetask.setStatus(task.getStatus());
